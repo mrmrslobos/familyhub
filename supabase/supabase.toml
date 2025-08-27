@@ -1,0 +1,23 @@
+name = "familyhub"
+schema = "public"
+
+[functions]
+
+[functions.ai]
+  handler = "functions/ai/index.ts"
+  runtime = "deno"
+  inherit_env = true
+
+[functions.notify]
+  handler = "functions/notify/index.ts"
+  runtime = "deno"
+  inherit_env = true
+
+[functions.scheduler]
+  handler = "functions/scheduler/index.ts"
+  runtime = "deno"
+  inherit_env = true
+  [functions.scheduler.schedule]
+    # Run every 10 minutes by default. Modify as needed.
+    cron = "*/10 * * * *"
+    repeat = true
